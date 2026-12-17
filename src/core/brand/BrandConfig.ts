@@ -220,9 +220,8 @@ const transformJsonConfig = (jsonConfig: any): BrandConfig => ({
   api: {
     // Allow API_BASE_URL override from .env for local development (e.g., localhost:3005)
     // Otherwise use the URL from brand.config.json
-    // react-native-config is a no-op under the New Architecture, so debug builds
-    // fall back to the local Mob_Teacher_node (needs `adb reverse tcp:3005 tcp:3005`).
-    baseUrl: Config.API_BASE_URL || (__DEV__ ? 'http://localhost:3005/api' : jsonConfig.api.baseUrl),
+    // (Live URL for both debug and release.)
+    baseUrl: Config.API_BASE_URL || jsonConfig.api.baseUrl,
     databaseName: jsonConfig.api.databaseName,
   },
   firebase: jsonConfig.firebase,

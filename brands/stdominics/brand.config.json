@@ -9,8 +9,8 @@
   "app": {
     "android": {
       "applicationId": "com.schooltree.dominics",
-      "versionCode": 11,
-      "versionName": "11.0"
+      "versionCode": 15,
+      "versionName": "15.0"
     },
     "ios": {
       "bundleId": "com.schooltree.dominics",

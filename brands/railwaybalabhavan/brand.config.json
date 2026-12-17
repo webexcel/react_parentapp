@@ -9,8 +9,8 @@
   "app": {
     "android": {
       "applicationId": "com.schooltree.balabhavan",
-      "versionCode": 13,
-      "versionName": "13.0"
+      "versionCode": 15,
+      "versionName": "15.0"
     },
     "ios": {
       "bundleId": "com.schooltree.railwaybalabhavan",
@@ -73,7 +73,7 @@
       },
       "fees": {
         "enabled": true,
-        "showPaymentGateway": false
+        "showPaymentGateway": true
       },
       "calendar": {
         "enabled": true

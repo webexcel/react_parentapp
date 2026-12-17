@@ -37,6 +37,7 @@ import psseniorConfig from './pssenior/brand.config.json';
 import railwaybalabhavanConfig from './railwaybalabhavan/brand.config.json';
 import rpccbseConfig from './rpccbse/brand.config.json';
 import rukmaniConfig from './rukmani/brand.config.json';
+import sacredheartConfig from './sacredheart/brand.config.json';
 import sivakasiConfig from './sivakasi/brand.config.json';
 import stdominicsConfig from './stdominics/brand.config.json';
 import stjosephkoduConfig from './stjosephkodu/brand.config.json';
@@ -88,6 +89,7 @@ export const brandRegistry: Record<string, any> = {
   railwaybalabhavan: railwaybalabhavanConfig,
   rpccbse: rpccbseConfig,
   rukmani: rukmaniConfig,
+  sacredheart: sacredheartConfig,
   sivakasi: sivakasiConfig,
   stdominics: stdominicsConfig,
   stjosephkodu: stjosephkoduConfig,
@@ -103,4 +105,4 @@ export const brandRegistry: Record<string, any> = {
 };
 
 // Export individual configs if needed
-export { aadhithyaConfig, aaimathajiConfig, alphacbseConfig, alphamatConfig, alphatechnoConfig, avlConfig, balakrishnaConfig, bsschoolConfig, carmelnpConfig, crescentConfig, csistthomasConfig, doonConfig, gloryConfig, greenworldschoolConfig, holyangelsConfig, holycresentmatricConfig, holycresentnazConfig, holycresentsriConfig, holycresentthiruConfig, infantConfig, islamiahConfig, joshuaConfig, kalaimagalConfig, kamalanehruConfig, littleflowerConfig, measiConfig, mountcarmelConfig, mountsenoConfig, nationallotusConfig, ourladyexcelConfig, ourladynpConfig, periyarConfig, psseniorConfig, railwaybalabhavanConfig, rpccbseConfig, rukmaniConfig, sivakasiConfig, stdominicsConfig, stjosephkoduConfig, stmosesConfig, templegreenConfig, templeparkConfig, udhayamglobalConfig, venkateshwaraConfig, vidyaratnaConfig, vipschoolConfig, vnrvivekanandaConfig, vsnmatricConfig };
+export { aadhithyaConfig, aaimathajiConfig, alphacbseConfig, alphamatConfig, alphatechnoConfig, avlConfig, balakrishnaConfig, bsschoolConfig, carmelnpConfig, crescentConfig, csistthomasConfig, doonConfig, gloryConfig, greenworldschoolConfig, holyangelsConfig, holycresentmatricConfig, holycresentnazConfig, holycresentsriConfig, holycresentthiruConfig, infantConfig, islamiahConfig, joshuaConfig, kalaimagalConfig, kamalanehruConfig, littleflowerConfig, measiConfig, mountcarmelConfig, mountsenoConfig, nationallotusConfig, ourladyexcelConfig, ourladynpConfig, periyarConfig, psseniorConfig, railwaybalabhavanConfig, rpccbseConfig, rukmaniConfig, sacredheartConfig, sivakasiConfig, stdominicsConfig, stjosephkoduConfig, stmosesConfig, templegreenConfig, templeparkConfig, udhayamglobalConfig, venkateshwaraConfig, vidyaratnaConfig, vipschoolConfig, vnrvivekanandaConfig, vsnmatricConfig };

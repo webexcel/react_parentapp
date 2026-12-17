@@ -82,6 +82,8 @@ project.ext.envConfigFiles = [
     rpccbserelease: "brands/rpccbse/env/.env.production",
     rukmanidebug: "brands/rukmani/env/.env.development",
     rukmanirelease: "brands/rukmani/env/.env.production",
+    sacredheartdebug: "brands/sacredheart/env/.env.development",
+    sacredheartrelease: "brands/sacredheart/env/.env.production",
     sivakasidebug: "brands/sivakasi/env/.env.development",
     sivakasirelease: "brands/sivakasi/env/.env.production",
     stdominicsdebug: "brands/stdominics/env/.env.development",
@@ -118,7 +120,7 @@ apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")
 react {
     /* Variants */
     // List debuggable variants for all flavors
-    debuggableVariants = ["aadhithyaDebug", "aaimathajiDebug", "alphacbseDebug", "alphamatDebug", "alphatechnoDebug", "avlDebug", "balakrishnaDebug", "bsschoolDebug", "carmelnpDebug", "crescentDebug", "csistthomasDebug", "doonDebug", "gloryDebug", "greenworldschoolDebug", "holyangelsDebug", "holycresentmatricDebug", "holycresentnazDebug", "holycresentsriDebug", "holycresentthiruDebug", "infantDebug", "islamiahDebug", "joshuaDebug", "kalaimagalDebug", "kamalanehruDebug", "littleflowerDebug", "measiDebug", "mountcarmelDebug", "mountsenoDebug", "nationallotusDebug", "ourladyexcelDebug", "ourladynpDebug", "periyarDebug", "psseniorDebug", "railwaybalabhavanDebug", "rpccbseDebug", "rukmaniDebug", "sivakasiDebug", "stdominicsDebug", "stjosephkoduDebug", "stmosesDebug", "templegreenDebug", "templeparkDebug", "udhayamglobalDebug", "venkateshwaraDebug", "vidyaratnaDebug", "vipschoolDebug", "vnrvivekanandaDebug", "vsnmatricDebug"]
+    debuggableVariants = ["aadhithyaDebug", "aaimathajiDebug", "alphacbseDebug", "alphamatDebug", "alphatechnoDebug", "avlDebug", "balakrishnaDebug", "bsschoolDebug", "carmelnpDebug", "crescentDebug", "csistthomasDebug", "doonDebug", "gloryDebug", "greenworldschoolDebug", "holyangelsDebug", "holycresentmatricDebug", "holycresentnazDebug", "holycresentsriDebug", "holycresentthiruDebug", "infantDebug", "islamiahDebug", "joshuaDebug", "kalaimagalDebug", "kamalanehruDebug", "littleflowerDebug", "measiDebug", "mountcarmelDebug", "mountsenoDebug", "nationallotusDebug", "ourladyexcelDebug", "ourladynpDebug", "periyarDebug", "psseniorDebug", "railwaybalabhavanDebug", "rpccbseDebug", "rukmaniDebug", "sacredheartDebug", "sivakasiDebug", "stdominicsDebug", "stjosephkoduDebug", "stmosesDebug", "templegreenDebug", "templeparkDebug", "udhayamglobalDebug", "venkateshwaraDebug", "vidyaratnaDebug", "vipschoolDebug", "vnrvivekanandaDebug", "vsnmatricDebug"]
 
     /* Autolinking */
     autolinkLibrariesWithApp()
@@ -200,6 +202,8 @@ android {
         alphacbse {
             dimension "brand"
             applicationId "com.schooltree.alphaInternational"
+            versionCode 70003
+            versionName "7.3"
             resValue "string", "app_name", "Alpha International School Parent"
             buildConfigField "String", "BRAND_ID", "\"alphacbse\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -210,6 +214,8 @@ android {
         alphamat {
             dimension "brand"
             applicationId "com.schooltree.alphamatric"
+            versionCode 10
+            versionName "10.0"
             resValue "string", "app_name", "Alpha Matriculation School Parent"
             buildConfigField "String", "BRAND_ID", "\"alphamat\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -220,6 +226,8 @@ android {
         alphatechno {
             dimension "brand"
             applicationId "com.schooltree.alpha_techno"
+            versionCode 3
+            versionName "3.0"
             resValue "string", "app_name", "Alpha Techno School Parent"
             buildConfigField "String", "BRAND_ID", "\"alphatechno\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -230,6 +238,8 @@ android {
         avl {
             dimension "brand"
             applicationId "com.schooltree.avl"
+            versionCode 5
+            versionName "5.0.0"
             resValue "string", "app_name", "AVL Matriculation Hr. Sec. School Parent"
             buildConfigField "String", "BRAND_ID", "\"avl\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -239,7 +249,9 @@ android {
         // Balakrishna Nursery and Primary School
         balakrishna {
             dimension "brand"
-            applicationId "com.schooltree.balakrishna"
+            applicationId "com.schooltree.balakrishna_new"
+            versionCode 7
+            versionName "7.0"
             resValue "string", "app_name", "Balakrishna Nursery and Primary School Parent"
             buildConfigField "String", "BRAND_ID", "\"balakrishna\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -251,8 +263,8 @@ android {
             dimension "brand"
             applicationId "com.schooltree.bs"
             // Server requires minVersion 8.0 for this brand (appVersion/check)
-            versionCode 8
-            versionName "8.0"
+            versionCode 10
+            versionName "10.0"
             resValue "string", "app_name", "B.S Nursery & Primary School Parent"
             buildConfigField "String", "BRAND_ID", "\"bsschool\""
             buildConfigField "String", "AUTH_TYPE", "\"otp\""
@@ -263,6 +275,8 @@ android {
         carmelnp {
             dimension "brand"
             applicationId "com.schooltree.carmel_np"
+            versionCode 5
+            versionName "5.0"
             resValue "string", "app_name", "Carmel Nursery and Primary School Parent"
             buildConfigField "String", "BRAND_ID", "\"carmelnp\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -273,6 +287,8 @@ android {
         crescent {
             dimension "brand"
             applicationId "com.schooltree.crescentapp"
+            versionCode 15
+            versionName "15.0"
             resValue "string", "app_name", "Crescent Matriculation Girls Hr. Sec. School Parent"
             buildConfigField "String", "BRAND_ID", "\"crescent\""
             buildConfigField "String", "AUTH_TYPE", "\"otp\""
@@ -283,6 +299,8 @@ android {
         csistthomas {
             dimension "brand"
             applicationId "com.schooltree.csi_thomas"
+            versionCode 6
+            versionName "6.0"
             resValue "string", "app_name", "CSI St.Thomas Matric School Parent"
             buildConfigField "String", "BRAND_ID", "\"csistthomas\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -292,7 +310,9 @@ android {
         // Doon Matriculation School
         doon {
             dimension "brand"
-            applicationId "com.schooltree.doon"
+            applicationId "com.schooltree.doon_new"
+            versionCode 5
+            versionName "5.0"
             resValue "string", "app_name", "Doon Matriculation School Parent"
             buildConfigField "String", "BRAND_ID", "\"doon\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -303,6 +323,8 @@ android {
         glory {
             dimension "brand"
             applicationId "com.schooltree.glory"
+            versionCode 6
+            versionName "6.0"
             resValue "string", "app_name", "Glory Nursery & Primary School Parent"
             buildConfigField "String", "BRAND_ID", "\"glory\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -313,6 +335,8 @@ android {
         greenworldschool {
             dimension "brand"
             applicationId "com.schooltree.greenworld"
+            versionCode 5
+            versionName "5.0.0"
             resValue "string", "app_name", "Green World Nursery and Primary School Parent"
             buildConfigField "String", "BRAND_ID", "\"greenworldschool\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -322,7 +346,9 @@ android {
         // Holyangels A.I. School T.Nagar
         holyangels {
             dimension "brand"
-            applicationId "com.schooltree.holyangels"
+            applicationId "holyangels.tnagar.schoolapp"
+            versionCode 90003
+            versionName "9.3"
             resValue "string", "app_name", "Holyangels A.I. School T.Nagar Parent"
             buildConfigField "String", "BRAND_ID", "\"holyangels\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -333,6 +359,8 @@ android {
         holycresentmatric {
             dimension "brand"
             applicationId "com.schooltree.holy_cresent_pm"
+            versionCode 7
+            versionName "7.0"
             resValue "string", "app_name", "Holy Cresent Matric Hr Sec School Parent"
             buildConfigField "String", "BRAND_ID", "\"holycresentmatric\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -343,6 +371,8 @@ android {
         holycresentnaz {
             dimension "brand"
             applicationId "com.schooltree.holyCresent_nazratpet"
+            versionCode 6
+            versionName "6.0"
             resValue "string", "app_name", "Cambridge School, Nazarathpet Parent"
             buildConfigField "String", "BRAND_ID", "\"holycresentnaz\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -353,6 +383,8 @@ android {
         holycresentsri {
             dimension "brand"
             applicationId "com.schooltree.holycresent_Sriperambudur"
+            versionCode 6
+            versionName "6.0"
             resValue "string", "app_name", "Cambridge School Sriperambudur Parent"
             buildConfigField "String", "BRAND_ID", "\"holycresentsri\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -363,6 +395,8 @@ android {
         holycresentthiru {
             dimension "brand"
             applicationId "com.schooltree.holy_cresent_thirumazhisai"
+            versionCode 7
+            versionName "7.0"
             resValue "string", "app_name", "Cambridge School Thirumazhisai Parent"
             buildConfigField "String", "BRAND_ID", "\"holycresentthiru\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -373,6 +407,8 @@ android {
         infant {
             dimension "brand"
             applicationId "com.schooltree.infant"
+            versionCode 30007
+            versionName "3.7"
             resValue "string", "app_name", "Infant Pre Matric School Parent"
             buildConfigField "String", "BRAND_ID", "\"infant\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -383,6 +419,8 @@ android {
         joshua {
             dimension "brand"
             applicationId "com.schooltree.joshua"
+            versionCode 9
+            versionName "9.0"
             resValue "string", "app_name", "Joshua Matriculation School Parent"
             buildConfigField "String", "BRAND_ID", "\"joshua\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -393,6 +431,8 @@ android {
         kalaimagal {
             dimension "brand"
             applicationId "com.schooltree.kalai"
+            versionCode 11
+            versionName "11.0"
             resValue "string", "app_name", "Kalaimagal Matric Hr Sec School Parent"
             buildConfigField "String", "BRAND_ID", "\"kalaimagal\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -423,6 +463,8 @@ android {
         measi {
             dimension "brand"
             applicationId "com.schooltree.measi"
+            versionCode 3
+            versionName "3.0"
             resValue "string", "app_name", "Measi Matric. Hr. Sec. School Parent"
             buildConfigField "String", "BRAND_ID", "\"measi\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -433,6 +475,8 @@ android {
         mountcarmel {
             dimension "brand"
             applicationId "com.schooltree.carmel"
+            versionCode 70003
+            versionName "7.3"
             resValue "string", "app_name", "Mount Carmel Nursery and Primary School Parent"
             buildConfigField "String", "BRAND_ID", "\"mountcarmel\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -443,6 +487,8 @@ android {
         mountseno {
             dimension "brand"
             applicationId "com.schooltree.mount_seno"
+            versionCode 15
+            versionName "1.0.9"
             resValue "string", "app_name", "Mount Senoria School Parent"
             buildConfigField "String", "BRAND_ID", "\"mountseno\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -453,6 +499,8 @@ android {
         nationallotus {
             dimension "brand"
             applicationId "com.schooltree.lotus"
+            versionCode 5
+            versionName "5.0"
             resValue "string", "app_name", "National Lotus Hr Sec School Parent"
             buildConfigField "String", "BRAND_ID", "\"nationallotus\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -463,6 +511,8 @@ android {
         ourladyexcel {
             dimension "brand"
             applicationId "com.schooltree.ourlady"
+            versionCode 6
+            versionName "6.0"
             resValue "string", "app_name", "Our lady School of Excellence Parent"
             buildConfigField "String", "BRAND_ID", "\"ourladyexcel\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -473,6 +523,8 @@ android {
         periyar {
             dimension "brand"
             applicationId "com.schooltree.periyar"
+            versionCode 6
+            versionName "6.0"
             resValue "string", "app_name", "Periyar Matric. Hr Sec. School Parent"
             buildConfigField "String", "BRAND_ID", "\"periyar\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -483,8 +535,8 @@ android {
         pssenior {
             dimension "brand"
             applicationId "com.schooltree.pssenior"
-            versionCode 11
-            versionName "11.0"
+            versionCode 12
+            versionName "12.0"
             resValue "string", "app_name", "P.S. Senior Secondary School Parent"
             buildConfigField "String", "BRAND_ID", "\"pssenior\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -495,8 +547,8 @@ android {
         railwaybalabhavan {
             dimension "brand"
             applicationId "com.schooltree.balabhavan"
-            versionCode 13
-            versionName "13.0"
+            versionCode 15
+            versionName "15.0"
             resValue "string", "app_name", "Railway Balabhavan School Parent"
             buildConfigField "String", "BRAND_ID", "\"railwaybalabhavan\""
             buildConfigField "String", "AUTH_TYPE", "\"otp\""
@@ -507,6 +559,8 @@ android {
         rpccbse {
             dimension "brand"
             applicationId "com.schooltree.rpc_cbse"
+            versionCode 7
+            versionName "7.0"
             resValue "string", "app_name", "Rpc Public School (Cbse) Parent"
             buildConfigField "String", "BRAND_ID", "\"rpccbse\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -517,16 +571,32 @@ android {
         rukmani {
             dimension "brand"
             applicationId "com.schooltree.rukmaniVidyalaya"
+            versionCode 50003
+            versionName "5.3"
             resValue "string", "app_name", "Sri Rukmani Vidyalaya School Parent"
             buildConfigField "String", "BRAND_ID", "\"rukmani\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
             buildConfigField "String", "DB_NAME", "\"rukmani\""
         }
 
+        // Sacred Heart Girls HR SEC School
+        sacredheart {
+            dimension "brand"
+            applicationId "com.schooltree.sacred.hearts"
+            versionCode 4
+            versionName "4.0"
+            resValue "string", "app_name", "Sacred Heart Girls HR SEC School Parent"
+            buildConfigField "String", "BRAND_ID", "\"sacredheart\""
+            buildConfigField "String", "AUTH_TYPE", "\"password\""
+            buildConfigField "String", "DB_NAME", "\"sheart\""
+        }
+
         // Sivakasi Hindu Nadar Matriculation Higher Secondary School
         sivakasi {
             dimension "brand"
             applicationId "com.schooltree.sivakasi"
+            versionCode 10
+            versionName "10.0"
             resValue "string", "app_name", "Sivakasi Hindu Nadar Matriculation Higher Secondary School Parent"
             buildConfigField "String", "BRAND_ID", "\"sivakasi\""
             buildConfigField "String", "AUTH_TYPE", "\"otp\""
@@ -537,6 +607,8 @@ android {
         stdominics {
             dimension "brand"
             applicationId "com.schooltree.dominics"
+            versionCode 15
+            versionName "15.0"
             resValue "string", "app_name", "St. Dominic\\'s anglo-indian Hr. Sec. School Parent"
             buildConfigField "String", "BRAND_ID", "\"stdominics\""
             buildConfigField "String", "AUTH_TYPE", "\"otp\""
@@ -547,6 +619,8 @@ android {
         templegreen {
             dimension "brand"
             applicationId "com.schooltree.templegreen"
+            versionCode 10
+            versionName "10.0"
             resValue "string", "app_name", "P.S. Temple Green Vidyashram Parent"
             buildConfigField "String", "BRAND_ID", "\"templegreen\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -557,6 +631,8 @@ android {
         templepark {
             dimension "brand"
             applicationId "com.schooltree.templepark"
+            versionCode 6
+            versionName "6.0"
             resValue "string", "app_name", "Temple Park School Parent"
             buildConfigField "String", "BRAND_ID", "\"templepark\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -567,6 +643,8 @@ android {
         udhayamglobal {
             dimension "brand"
             applicationId "com.schooltree.udhayamgs"
+            versionCode 5
+            versionName "5.0.0"
             resValue "string", "app_name", "Udhayam Global School Parent"
             buildConfigField "String", "BRAND_ID", "\"udhayamglobal\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -577,6 +655,8 @@ android {
         venkateshwara {
             dimension "brand"
             applicationId "com.schooltree.venkateshwara"
+            versionCode 6
+            versionName "6.0"
             resValue "string", "app_name", "Venkateshwara Matric School Parent"
             buildConfigField "String", "BRAND_ID", "\"venkateshwara\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -587,6 +667,8 @@ android {
         vidyaratna {
             dimension "brand"
             applicationId "com.schooltree.vidhyaratna"
+            versionCode 15
+            versionName "1.0.10"
             resValue "string", "app_name", "Vidhyaratna School Parent"
             buildConfigField "String", "BRAND_ID", "\"vidyaratna\""
             buildConfigField "String", "AUTH_TYPE", "\"otp\""
@@ -597,6 +679,9 @@ android {
         vnrvivekananda {
             dimension "brand"
             applicationId "com.schooltree.vnr_vivekananda"
+            // Server requires minVersion 3.1 for this brand (appVersion/check)
+            versionCode 30003
+            versionName "3.3"
             resValue "string", "app_name", "VNR Vivekananda Vidyalaya School Parent"
             buildConfigField "String", "BRAND_ID", "\"vnrvivekananda\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -608,8 +693,8 @@ android {
             dimension "brand"
             applicationId "com.schooltree.vsnmatric"
             // Server requires minVersion 3.0.0 for this brand (appVersion/check)
-            versionCode 10
-            versionName "3.0.0"
+            versionCode 5
+            versionName "5.0.0"
             resValue "string", "app_name", "V.S.N Mat. Hr. Sec. School Parent"
             buildConfigField "String", "BRAND_ID", "\"vsnmatric\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -630,6 +715,8 @@ android {
         ourladynp {
             dimension "brand"
             applicationId "com.schooltree.cambridge_holy"
+            versionCode 5
+            versionName "5.0"
             resValue "string", "app_name", "Our lady Nursery and Primary School Parent"
             buildConfigField "String", "BRAND_ID", "\"ourladynp\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
@@ -640,7 +727,9 @@ android {
         stjosephkodu {
             dimension "brand"
             applicationId "com.schooltree.stjkodu"
-            resValue "string", "app_name", "St.Joseph's Mat Higher Sec School Parent"
+            versionCode 70003
+            versionName "7.3"
+            resValue "string", "app_name", "St.Joseph\\'s Mat Higher Sec School Parent"
             buildConfigField "String", "BRAND_ID", "\"stjosephkodu\""
             buildConfigField "String", "AUTH_TYPE", "\"password\""
             buildConfigField "String", "DB_NAME", "\"stjkod\""
@@ -696,9 +785,9 @@ android {
         }
         railwaybalabhavanRelease {
             storeFile file('../../brands/railwaybalabhavan/assets/balabhavan.jks')
-            storePassword 'railwaybalabhavan123'
-            keyAlias 'railwaybalabhavan'
-            keyPassword 'railwaybalabhavan123'
+            storePassword 'balabhavan123'
+            keyAlias 'balabhavan'
+            keyPassword 'balabhavan123'
         }
         greenworldschoolRelease {
             storeFile file('../../brands/greenworldschool/assets/greenworld_school.jks')
@@ -769,20 +858,20 @@ android {
         carmelnpRelease {
             storeFile file('../../brands/carmelnp/assets/carmelnp.jks')
             storePassword 'carmelnp123'
-            keyAlias 'carmelnp'
+            keyAlias 'carmel nursery and primary'
             keyPassword 'carmelnp123'
         }
         crescentRelease {
-            storeFile file('../../brands/crescent/assets/crescent.jks')
+            storeFile file('../../brands/crescent/assets/crescent.keystore')
             storePassword 'crescent123'
             keyAlias 'crescent'
             keyPassword 'crescent123'
         }
         csistthomasRelease {
             storeFile file('../../brands/csistthomas/assets/thomas.jks')
-            storePassword 'csistthomas123'
-            keyAlias 'csistthomas'
-            keyPassword 'csistthomas123'
+            storePassword 'thomas123'
+            keyAlias 'csi st.thomas'
+            keyPassword 'thomas123'
         }
         doonRelease {
             storeFile file('../../brands/doon/assets/doon.jks')
@@ -798,33 +887,33 @@ android {
         }
         holyangelsRelease {
             storeFile file('../../brands/holyangels/assets/holyangels.jks')
-            storePassword 'holyangels123'
+            storePassword 'p@mani4u'
             keyAlias 'holyangels'
-            keyPassword 'holyangels123'
+            keyPassword 'p@mani4u'
         }
         holycresentmatricRelease {
             storeFile file('../../brands/holycresentmatric/assets/holycresent.jks')
-            storePassword 'holycresentmatric123'
-            keyAlias 'holycresentmatric'
-            keyPassword 'holycresentmatric123'
+            storePassword 'holycresent123'
+            keyAlias 'holy cresent'
+            keyPassword 'holycresent123'
         }
         holycresentnazRelease {
             storeFile file('../../brands/holycresentnaz/assets/hc_nazratpet.jks')
-            storePassword 'holycresentnaz123'
-            keyAlias 'holycresentnaz'
-            keyPassword 'holycresentnaz123'
+            storePassword 'nazratpet123'
+            keyAlias 'holy_cresent_nazratpet'
+            keyPassword 'nazratpet123'
         }
         holycresentsriRelease {
             storeFile file('../../brands/holycresentsri/assets/holycresent_sriperambur.jks')
-            storePassword 'holycresentsri123'
-            keyAlias 'holycresentsri'
-            keyPassword 'holycresentsri123'
+            storePassword 'holy123'
+            keyAlias 'key0'
+            keyPassword 'holy123'
         }
         holycresentthiruRelease {
             storeFile file('../../brands/holycresentthiru/assets/thirumazhisai.jks')
-            storePassword 'holycresentthiru123'
-            keyAlias 'holycresentthiru'
-            keyPassword 'holycresentthiru123'
+            storePassword 'thiru123'
+            keyAlias 'cambridge, thirumazhisai'
+            keyPassword 'thiru123'
         }
         joshuaRelease {
             storeFile file('../../brands/joshua/assets/joshua')
@@ -834,9 +923,9 @@ android {
         }
         kalaimagalRelease {
             storeFile file('../../brands/kalaimagal/assets/kalaimagal_thiru.jks')
-            storePassword 'kalaimagal123'
+            storePassword 'kalai123'
             keyAlias 'kalaimagal'
-            keyPassword 'kalaimagal123'
+            keyPassword 'kalai123'
         }
         kamalanehruRelease {
             storeFile file('../../brands/kamalanehru/assets/kamala_nehru.jks')
@@ -858,9 +947,9 @@ android {
         }
         mountcarmelRelease {
             storeFile file('../../brands/mountcarmel/assets/carmel.jks')
-            storePassword 'mountcarmel123'
-            keyAlias 'mountcarmel'
-            keyPassword 'mountcarmel123'
+            storePassword 'carmel123'
+            keyAlias 'mount carmel'
+            keyPassword 'carmel123'
         }
         mountsenoRelease {
             storeFile file('../../brands/mountseno/assets/mountseno.jks')
@@ -875,10 +964,10 @@ android {
             keyPassword 'nationallotus123'
         }
         ourladyexcelRelease {
-            storeFile file('../../brands/ourladyexcel/assets/ourladyexcel.jks')
-            storePassword 'ourladyexcel123'
-            keyAlias 'ourladyexcel'
-            keyPassword 'ourladyexcel123'
+            storeFile file('../../brands/ourladyexcel/assets/ourlady.jks')
+            storePassword 'ourlady123'
+            keyAlias 'our lady school of excellence'
+            keyPassword 'ourlady123'
         }
         periyarRelease {
             storeFile file('../../brands/periyar/assets/periyar.jks')
@@ -889,20 +978,26 @@ android {
         psseniorRelease {
             storeFile file('../../brands/pssenior/assets/pssenior.jks')
             storePassword 'pssenior123'
-            keyAlias 'pssenior'
+            keyAlias 'p s senior'
             keyPassword 'pssenior123'
         }
         rpccbseRelease {
             storeFile file('../../brands/rpccbse/assets/revoor_cbse_n.jks')
-            storePassword 'rpccbse123'
-            keyAlias 'rpccbse'
-            keyPassword 'rpccbse123'
+            storePassword 'revoor123'
+            keyAlias 'revoor cbse'
+            keyPassword 'revoor123'
         }
         rukmaniRelease {
             storeFile file('../../brands/rukmani/assets/rukmani')
             storePassword 'rukmani123'
             keyAlias 'rukmani'
             keyPassword 'rukmani123'
+        }
+        sacredheartRelease {
+            storeFile file('../../brands/sacredheart/assets/sacredheart.jks')
+            storePassword 'sacredheart123'
+            keyAlias 'sacredheart'
+            keyPassword 'sacredheart123'
         }
         sivakasiRelease {
             storeFile file('../../brands/sivakasi/assets/sivakasi')
@@ -960,9 +1055,9 @@ android {
         }
         vnrvivekanandaRelease {
             storeFile file('../../brands/vnrvivekananda/assets/vnr')
-            storePassword 'vnrvivekananda123'
-            keyAlias 'vnrvivekananda'
-            keyPassword 'vnrvivekananda123'
+            storePassword 'vnr123'
+            keyAlias 'vnr'
+            keyPassword 'vnr123'
         }
     }
 
@@ -1013,6 +1108,7 @@ android {
             productFlavors.pssenior.signingConfig signingConfigs.psseniorRelease
             productFlavors.rpccbse.signingConfig signingConfigs.rpccbseRelease
             productFlavors.rukmani.signingConfig signingConfigs.rukmaniRelease
+            productFlavors.sacredheart.signingConfig signingConfigs.sacredheartRelease
             productFlavors.sivakasi.signingConfig signingConfigs.sivakasiRelease
             productFlavors.templegreen.signingConfig signingConfigs.templegreenRelease
             productFlavors.templepark.signingConfig signingConfigs.templeparkRelease
@@ -1139,6 +1235,9 @@ android {
         }
         rukmani {
             res.srcDirs = ['src/rukmani/res']
+        }
+        sacredheart {
+            res.srcDirs = ['src/sacredheart/res']
         }
         sivakasi {
             res.srcDirs = ['src/sivakasi/res']

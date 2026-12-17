@@ -9,8 +9,8 @@
   "app": {
     "android": {
       "applicationId": "com.schooltree.crescentapp",
-      "versionCode": 12,
-      "versionName": "12.0"
+      "versionCode": 15,
+      "versionName": "15.0"
     },
     "ios": {
       "bundleId": "com.schooltree.crescent",

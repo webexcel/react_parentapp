@@ -9,6 +9,7 @@ export const ROUTES = {
   MAIN_TABS: 'MainTabs',
   DASHBOARD: 'Dashboard',
   HOMEWORK: 'Homework',
+  HOMEWORK_DETAIL: 'HomeworkDetail',
   MARKS: 'Marks',
   REPORT_CARD: 'ReportCard',
   CHAT: 'Chat',

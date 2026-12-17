@@ -16,7 +16,7 @@ import {LoginScreen, OtpScreen, PasswordScreen, CreatePasswordScreen} from '../m
 
 // Main Screens
 import {DashboardScreen} from '../modules/dashboard';
-import {HomeworkScreen} from '../modules/homework';
+import {HomeworkScreen, HomeworkDetailScreen} from '../modules/homework';
 import {ProfileScreen, NotificationSettingsScreen, ChangePasswordScreen} from '../modules/profile';
 
 // Feature Screens
@@ -173,6 +173,14 @@ const MainNavigator = () => {
         <MainStack.Screen
           name={ROUTES.CIRCULAR_DETAIL}
           component={CircularDetailScreen}
+        />
+      )}
+
+      {/* Homework Detail - Show if homework module is enabled */}
+      {isModuleEnabled('homework') && (
+        <MainStack.Screen
+          name={ROUTES.HOMEWORK_DETAIL}
+          component={HomeworkDetailScreen}
         />
       )}
 

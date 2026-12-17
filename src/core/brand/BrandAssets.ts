@@ -39,6 +39,7 @@ const brandLogos: Record<string, ImageSourcePropType> = {
   railwaybalabhavan: require('../../../brands/railwaybalabhavan/assets/icon.png'),
   rpccbse: require('../../../brands/rpccbse/assets/icon.png'),
   rukmani: require('../../../brands/rukmani/assets/icon.png'),
+  sacredheart: require('../../../brands/sacredheart/assets/icon.png'),
   sivakasi: require('../../../brands/sivakasi/assets/icon.png'),
   stdominics: require('../../../brands/stdominics/assets/icon.png'),
   stjosephkodu: require('../../../brands/stjosephkodu/assets/icon.png'),

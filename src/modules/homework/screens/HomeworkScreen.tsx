@@ -14,6 +14,7 @@ import { useHomework } from '../hooks/useHomework';
 import { HomeworkCard } from '../components/HomeworkCard';
 import { Homework } from '../types/homework.types';
 import { AppAlert } from '../../../design-system/molecules/AppAlert';
+import { ROUTES } from '../../../core/constants';
 import { useModuleAccessGuard, useMenuStudents } from '../../../core/menu';
 
 type FilterType = 'all' | 'pending' | 'completed';
@@ -26,7 +27,7 @@ type HomeworkRouteParams = {
 
 export const HomeworkScreen: React.FC = () => {
   useModuleAccessGuard('homework');
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const route = useRoute<RouteProp<HomeworkRouteParams, 'Homework'>>();
   const { students, selectedStudentId, selectStudent } = useMenuStudents('homework');
 
@@ -128,6 +129,7 @@ export const HomeworkScreen: React.FC = () => {
   const renderHomework = ({ item }: { item: Homework }) => (
     <HomeworkCard
       homework={item}
+      onPress={() => navigation.navigate(ROUTES.HOMEWORK_DETAIL, { homework: item })}
       onAcknowledge={
         item.status !== 'completed' ? () => handleAcknowledge(item) : undefined
       }
