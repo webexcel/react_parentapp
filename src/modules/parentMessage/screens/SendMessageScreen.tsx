@@ -23,6 +23,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSendMessage } from '../hooks/useParentMessages';
 import { AppAlert } from '../../../design-system/molecules/AppAlert';
 import { useModuleAccessGuard, useMenuStudents } from '../../../core/menu';
+import { useSchoolConfig, messageHoursBlock } from '../../../core/config/useSchoolConfig';
 
 // Optional image picker - may not be installed
 let launchImageLibrary: any = null;
@@ -52,6 +53,8 @@ export const SendMessageScreen: React.FC = () => {
   const { sendMessageAsync, isLoading, error, isSuccess, reset } = useSendMessage();
 
   const isImagePickerAvailable = launchImageLibrary !== null && launchCamera !== null;
+  // School Settings → Parent App → messages to school (server checks too).
+  const { messageEnabled, messageAttachments, messageHours } = useSchoolConfig();
 
   const handlePickImage = () => {
     if (!isImagePickerAvailable) {
@@ -123,6 +126,15 @@ export const SendMessageScreen: React.FC = () => {
   const handleSend = async () => {
     if (!message.trim() && !attachment) {
       AppAlert.alert('Error', 'Please enter a message or add an attachment');
+      return;
+    }
+    const block = !messageEnabled
+      ? 'Messages to the school are turned off.'
+      : attachment && !messageAttachments
+        ? 'Attachments are not allowed in messages to the school.'
+        : messageHoursBlock(messageHours);
+    if (block) {
+      AppAlert.alert('Cannot send', block);
       return;
     }
 
@@ -233,13 +245,15 @@ export const SendMessageScreen: React.FC = () => {
             </View>
           )}
 
-          {/* Add Attachment Button */}
-          <TouchableOpacity style={styles.addAttachment} onPress={handlePickImage}>
-            <Icon name="attachment" size={20} color={colors.primary} />
-            <Text variant="body" style={styles.addAttachmentText}>
-              {attachment ? 'Change Attachment' : 'Add Attachment'}
-            </Text>
-          </TouchableOpacity>
+          {/* Add Attachment Button (hidden when the school allows text only) */}
+          {messageAttachments && (
+            <TouchableOpacity style={styles.addAttachment} onPress={handlePickImage}>
+              <Icon name="attachment" size={20} color={colors.primary} />
+              <Text variant="body" style={styles.addAttachmentText}>
+                {attachment ? 'Change Attachment' : 'Add Attachment'}
+              </Text>
+            </TouchableOpacity>
+          )}
 
           {/* Info Text */}
           <View style={styles.infoBox}>

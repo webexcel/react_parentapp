@@ -30,6 +30,7 @@ import {
   TimetableType,
 } from '../types/timetable.types';
 import { useModuleAccessGuard, useMenuStudents } from '../../../core/menu';
+import { useSchoolConfig } from '../../../core/config/useSchoolConfig';
 
 interface BreakConfig {
   afterPeriod: number;
@@ -64,7 +65,9 @@ export const TimetableScreen: React.FC = () => {
   const { getModuleConfig } = useBrand();
 
   const timetableConfig = getModuleConfig('timetable');
-  const breaks: BreakConfig[] = timetableConfig?.breaks || [];
+  // School Settings → Parent App → breaks; null = brand config.
+  const { timetableBreaks } = useSchoolConfig();
+  const breaks: BreakConfig[] = (timetableBreaks as BreakConfig[] | null) ?? (timetableConfig?.breaks || []);
 
   const today = new Date().getDay(); // 0=Sun, 1=Mon..6=Sat
   const currentDayId = today >= 1 && today <= 6 ? today : 1;
@@ -72,7 +75,8 @@ export const TimetableScreen: React.FC = () => {
   const [selectedDayId, setSelectedDayId] = useState(currentDayId);
   const [refreshing, setRefreshing] = useState(false);
 
-  const { timetableByDay, isLoading, isFetching, refetch } = useTimetable();
+  const classId = students.find((s) => s.id === selectedStudentId)?.classId;
+  const { timetableByDay, isLoading, isFetching, refetch } = useTimetable(classId);
 
   useFocusEffect(
     useCallback(() => {
@@ -96,10 +100,12 @@ export const TimetableScreen: React.FC = () => {
     breaks.forEach((b) => breakMap.set(b.afterPeriod, b));
 
     const items: ListItem[] = [];
-    currentPeriods.forEach((entry) => {
+    currentPeriods.forEach((entry, i) => {
       items.push({ type: 'period', data: entry });
 
-      const breakAfter = breakMap.get(entry.period_id);
+      // A split/combined period has several rows; the break goes after the last.
+      const nextSamePeriod = currentPeriods[i + 1]?.period_id === entry.period_id;
+      const breakAfter = nextSamePeriod ? undefined : breakMap.get(entry.period_id);
       if (breakAfter) {
         items.push({ type: 'break', data: breakAfter });
       }
@@ -155,7 +161,8 @@ export const TimetableScreen: React.FC = () => {
     <View style={styles.breakCard}>
       <Icon name="calendar" size={16} color={colors.textMuted} />
       <Text variant="caption" color="muted" style={styles.breakText}>
-        {breakConfig.label} ({breakConfig.startTime} - {breakConfig.endTime})
+        {breakConfig.label}
+        {breakConfig.startTime && breakConfig.endTime ? ` (${breakConfig.startTime} - ${breakConfig.endTime})` : ''}
       </Text>
     </View>
   );
@@ -181,14 +188,16 @@ export const TimetableScreen: React.FC = () => {
             {renderTypeBadge(entry.tt_type, entry.group_id)}
           </View>
 
-          <View style={styles.periodMeta}>
-            <View style={styles.metaItem}>
-              <Icon name="profile" size={12} color={colors.textMuted} />
-              <Text variant="caption" color="secondary" style={styles.metaText}>
-                {entry.staff_name}
-              </Text>
+          {!!entry.staff_name && (
+            <View style={styles.periodMeta}>
+              <View style={styles.metaItem}>
+                <Icon name="profile" size={12} color={colors.textMuted} />
+                <Text variant="caption" color="secondary" style={styles.metaText}>
+                  {entry.staff_name}
+                </Text>
+              </View>
             </View>
-          </View>
+          )}
         </View>
       </View>
     );

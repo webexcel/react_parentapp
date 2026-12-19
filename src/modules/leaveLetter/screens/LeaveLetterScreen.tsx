@@ -98,8 +98,9 @@ export const LeaveLetterScreen: React.FC = () => {
       }
       setShowFormModal(false);
       setEditingRequest(null);
-    } catch (err) {
-      AppAlert.alert('Error', 'Failed to submit leave request. Please try again.');
+    } catch (err: any) {
+      const reason = err?.response?.data?.message || (err?.response ? '' : err?.message);
+      AppAlert.alert('Error', reason || 'Failed to submit leave request. Please try again.');
     }
   };
 

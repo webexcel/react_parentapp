@@ -28,6 +28,7 @@ import { FlashMessageModal, FlashStatusStrip } from '../components';
 import type { FlashMessage } from '../types/dashboard.types';
 import { useIsModuleEnabled, useSocialLinks } from '../../../core/brand/featureFlags';
 import { useMenuAccess } from '../../../core/menu';
+import { useSchoolConfig } from '../../../core/config/useSchoolConfig';
 import type { ModuleName } from '../../../core/brand/BrandContext';
 import { useCirculars } from '../../circulars/hooks/useCirculars';
 import { useDrawer } from '../../../app/components';
@@ -97,6 +98,9 @@ export const DashboardScreen: React.FC = () => {
     error,
     refresh,
   } = useDashboard();
+
+  // School Settings → Parent App → acknowledge circulars on/off.
+  const { circularAckEnabled } = useSchoolConfig();
 
   // Get circulars for pending acknowledge count
   const { circulars } = useCirculars();
@@ -480,11 +484,15 @@ export const DashboardScreen: React.FC = () => {
                       {summary.circularsCount} New
                     </Text>
                   )}
-                  <Text style={[
-                    summary.circularsCount > 0 ? styles.circularsSubValue : styles.circularsValue,
-                  ]}>
-                    {pendingAcknowledgeCount > 0 ? `${pendingAcknowledgeCount} Pending` : 'All Done'}
-                  </Text>
+                  {circularAckEnabled ? (
+                    <Text style={[
+                      summary.circularsCount > 0 ? styles.circularsSubValue : styles.circularsValue,
+                    ]}>
+                      {pendingAcknowledgeCount > 0 ? `${pendingAcknowledgeCount} Pending` : 'All Done'}
+                    </Text>
+                  ) : summary.circularsCount > 0 ? null : (
+                    <Text style={styles.circularsValue}>No New</Text>
+                  )}
                 </View>
               )}
             </View>

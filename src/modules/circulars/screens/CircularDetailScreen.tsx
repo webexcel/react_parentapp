@@ -35,6 +35,7 @@ import { Circular, Attachment } from '../types/circular.types';
 import { useCirculars } from '../hooks/useCirculars';
 import { AppAlert } from '../../../design-system/molecules/AppAlert';
 import { useModuleAccessGuard } from '../../../core/menu';
+import { useSchoolConfig } from '../../../core/config/useSchoolConfig';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -228,6 +229,7 @@ export const CircularDetailScreen: React.FC = () => {
   const route = useRoute<RouteProp<RouteParams, 'CircularDetail'>>();
   const { circular: routeCircular } = route.params;
   const { circulars, acknowledgeCircular, isAcknowledging } = useCirculars();
+  const { circularAckEnabled } = useSchoolConfig();
 
   const circular = circulars.find((c) => c.sn === routeCircular.sn) || routeCircular;
 
@@ -283,7 +285,7 @@ export const CircularDetailScreen: React.FC = () => {
       // ("Failed to find configured root") — every .doc/.xls failed.
       const filePath = `${ReactNativeBlobUtil.fs.dirs.CacheDir}/${fileName}`;
 
-      await ReactNativeBlobUtil.config({
+      const res = await ReactNativeBlobUtil.config({
         fileCache: true,
         path: filePath,
       }).fetch('GET', attachment.url);
@@ -526,8 +528,8 @@ export const CircularDetailScreen: React.FC = () => {
           </View>
         )}
 
-        {/* Acknowledge Button */}
-        {circular.isAcknowledged ? (
+        {/* Acknowledge Button (School Settings → Parent App can turn it off) */}
+        {!circularAckEnabled && !circular.isAcknowledged ? null : circular.isAcknowledged ? (
           <View style={styles.acknowledgedContainer}>
             <Icon name="check" size={22} color={colors.success} />
             <Text variant="body" style={styles.acknowledgedText}>

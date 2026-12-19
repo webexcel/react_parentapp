@@ -130,7 +130,7 @@ export const CircularCard: React.FC<CircularCardProps> = ({ circular, onPress, o
             <View style={styles.acknowledgedIcon}>
               <Icon name="check" size={16} color={colors.success} />
             </View>
-          ) : (
+          ) : !onAcknowledge ? null : (
             <TouchableOpacity
               style={styles.acknowledgeIcon}
               onPress={(e) => {

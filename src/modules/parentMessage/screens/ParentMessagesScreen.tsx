@@ -25,8 +25,10 @@ import { ParentMessage } from '../types/parentMessage.types';
 import { ROUTES } from '../../../core/constants';
 import { AppAlert } from '../../../design-system/molecules/AppAlert';
 import { useModuleAccessGuard, useMenuStudents } from '../../../core/menu';
+import { useSchoolConfig } from '../../../core/config/useSchoolConfig';
 
 export const ParentMessagesScreen: React.FC = () => {
+  const { messageEnabled } = useSchoolConfig();
   useModuleAccessGuard('parentMessage');
   const navigation = useNavigation<any>();
   const { students, selectedStudentId, selectStudent } = useMenuStudents('parentMessage');
@@ -189,13 +191,16 @@ export const ParentMessagesScreen: React.FC = () => {
         />
       )}
 
-      {/* Floating Action Button */}
-      <TouchableOpacity
-        style={styles.fab}
-        onPress={() => navigation.navigate(ROUTES.SEND_MESSAGE)}
-      >
-        <Icon name="add" size={28} color={colors.white} />
-      </TouchableOpacity>
+      {/* Floating Action Button (School Settings → Parent App can turn
+          messages to the school off; past messages stay visible) */}
+      {messageEnabled && (
+        <TouchableOpacity
+          style={styles.fab}
+          onPress={() => navigation.navigate(ROUTES.SEND_MESSAGE)}
+        >
+          <Icon name="add" size={28} color={colors.white} />
+        </TouchableOpacity>
+      )}
     </ListTemplate>
   );
 };

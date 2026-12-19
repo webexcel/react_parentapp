@@ -27,6 +27,7 @@ import { feesApi } from '../services/feesApi';
 import { AppAlert } from '../../../design-system/molecules/AppAlert';
 import { useFeatureFlag } from '../../../core/brand';
 import { useModuleAccessGuard, useMenuStudents } from '../../../core/menu';
+import { useSchoolConfig } from '../../../core/config/useSchoolConfig';
 
 type TabType = 'pending' | 'history';
 
@@ -37,7 +38,11 @@ export const FeeDetailsScreen: React.FC = () => {
   // brand.config features.modules.fees.showPaymentGateway: when off the school
   // collects fees at the office, so fees are listed read-only - no checkboxes,
   // no "pay in order" notice and no Pay bar.
-  const canPayOnline = useFeatureFlag('paymentGateway');
+  // School Settings → Parent App → online payment: "on" / "off" override the
+  // brand config; "build" keeps it.
+  const buildPayOnline = useFeatureFlag('paymentGateway');
+  const { onlinePayment } = useSchoolConfig();
+  const canPayOnline = onlinePayment === 'on' ? true : onlinePayment === 'off' ? false : buildPayOnline;
   const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<TabType>('pending');
 

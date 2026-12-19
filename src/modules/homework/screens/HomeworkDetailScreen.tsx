@@ -37,6 +37,7 @@ import {
 } from '../utils/homeworkDisplay';
 import { AppAlert } from '../../../design-system/molecules/AppAlert';
 import { useModuleAccessGuard } from '../../../core/menu';
+import { useSchoolConfig } from '../../../core/config/useSchoolConfig';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -50,6 +51,7 @@ export const HomeworkDetailScreen: React.FC = () => {
   const route = useRoute<RouteProp<RouteParams, 'HomeworkDetail'>>();
   const { homework: routeHomework } = route.params;
   const { homework: homeworkList, acknowledgeHomeworkAsync } = useHomework();
+  const { homeworkCompleteEnabled } = useSchoolConfig();
 
   // Prefer the live copy so "Mark as Complete" reflects the refetched status.
   const homework = homeworkList.find(h => h.id === routeHomework.id) || routeHomework;
@@ -337,8 +339,8 @@ export const HomeworkDetailScreen: React.FC = () => {
           </View>
         )}
 
-        {/* Completion */}
-        {isCompleted ? (
+        {/* Completion (School Settings → Parent App can turn the button off) */}
+        {!homeworkCompleteEnabled && !isCompleted ? null : isCompleted ? (
           <View style={styles.completedContainer}>
             <Icon name="check" size={22} color={colors.success} />
             <Text variant="body" style={styles.completedText}>Completed</Text>
