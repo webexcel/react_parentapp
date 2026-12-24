@@ -10,11 +10,13 @@ export interface DayTimetable {
   periods: TimetableEntry[];
 }
 
-export const useTimetable = () => {
+// `classIdOverride`: the class of the child the screen is showing (from
+// useMenuStudents), so the fetch always matches the selector on screen.
+export const useTimetable = (classIdOverride?: string) => {
   const { students, selectedStudentId } = useAuth();
 
   const selectedStudent = students.find((s) => s.id === selectedStudentId);
-  const classId = selectedStudent?.classId;
+  const classId = classIdOverride || selectedStudent?.classId;
 
   const { data, isLoading, isFetching, error, refetch } = useQuery({
     queryKey: [QUERY_KEYS.TIMETABLE, classId],
@@ -43,9 +45,12 @@ export const useTimetable = () => {
       grouped[entry.day_id].push(entry);
     });
 
-    // Sort periods within each day
+    // Sort periods within each day; split/combined rows of one period stay
+    // together, group A before B.
     Object.values(grouped).forEach((periods) => {
-      periods.sort((a, b) => a.period_id - b.period_id);
+      periods.sort(
+        (a, b) => a.period_id - b.period_id || String(a.group_id || '').localeCompare(String(b.group_id || '')),
+      );
     });
 
     return grouped;

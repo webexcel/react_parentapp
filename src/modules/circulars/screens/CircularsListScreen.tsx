@@ -15,6 +15,7 @@ import { useCirculars } from '../hooks/useCirculars';
 import { CircularCard } from '../components/CircularCard';
 import { Circular } from '../types/circular.types';
 import { useModuleAccessGuard } from '../../../core/menu';
+import { useSchoolConfig } from '../../../core/config/useSchoolConfig';
 
 type FilterType = 'all' | 'today' | 'pending' | 'acknowledged';
 
@@ -26,6 +27,8 @@ export const CircularsListScreen: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+  // School Settings → Parent App → acknowledge circulars on/off.
+  const { circularAckEnabled } = useSchoolConfig();
 
   // Today's date string for "New" filter
   const todayStr = useMemo(() => {
@@ -88,9 +91,9 @@ export const CircularsListScreen: React.FC = () => {
     <CircularCard
       circular={item}
       onPress={() => handleCircularPress(item)}
-      onAcknowledge={() => handleAcknowledge(item)}
+      onAcknowledge={circularAckEnabled ? () => handleAcknowledge(item) : undefined}
     />
-  ), [handleCircularPress, handleAcknowledge]);
+  ), [handleCircularPress, handleAcknowledge, circularAckEnabled]);
 
   if (isLoading && circulars.length === 0 && !refreshing) {
     return (
@@ -138,16 +141,20 @@ export const CircularsListScreen: React.FC = () => {
               onPress={() => setActiveFilter('today')}
             />
           )}
-          <Chip
-            label={`Pending (${pendingCount})`}
-            selected={activeFilter === 'pending'}
-            onPress={() => setActiveFilter('pending')}
-          />
-          <Chip
-            label={`Done (${acknowledgedCount})`}
-            selected={activeFilter === 'acknowledged'}
-            onPress={() => setActiveFilter('acknowledged')}
-          />
+          {circularAckEnabled && (
+            <>
+              <Chip
+                label={`Pending (${pendingCount})`}
+                selected={activeFilter === 'pending'}
+                onPress={() => setActiveFilter('pending')}
+              />
+              <Chip
+                label={`Done (${acknowledgedCount})`}
+                selected={activeFilter === 'acknowledged'}
+                onPress={() => setActiveFilter('acknowledged')}
+              />
+            </>
+          )}
         </View>
 
         <FlatList

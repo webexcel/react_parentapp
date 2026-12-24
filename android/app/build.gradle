@@ -122,6 +122,11 @@ react {
     // List debuggable variants for all flavors
     debuggableVariants = ["aadhithyaDebug", "aaimathajiDebug", "alphacbseDebug", "alphamatDebug", "alphatechnoDebug", "avlDebug", "balakrishnaDebug", "bsschoolDebug", "carmelnpDebug", "crescentDebug", "csistthomasDebug", "doonDebug", "gloryDebug", "greenworldschoolDebug", "holyangelsDebug", "holycresentmatricDebug", "holycresentnazDebug", "holycresentsriDebug", "holycresentthiruDebug", "infantDebug", "islamiahDebug", "joshuaDebug", "kalaimagalDebug", "kamalanehruDebug", "littleflowerDebug", "measiDebug", "mountcarmelDebug", "mountsenoDebug", "nationallotusDebug", "ourladyexcelDebug", "ourladynpDebug", "periyarDebug", "psseniorDebug", "railwaybalabhavanDebug", "rpccbseDebug", "rukmaniDebug", "sacredheartDebug", "sivakasiDebug", "stdominicsDebug", "stjosephkoduDebug", "stmosesDebug", "templegreenDebug", "templeparkDebug", "udhayamglobalDebug", "venkateshwaraDebug", "vidyaratnaDebug", "vipschoolDebug", "vnrvivekanandaDebug", "vsnmatricDebug"]
 
+    // -PbundleDebug packs the JS into the debug APK so it runs without Metro.
+    if (project.hasProperty("bundleDebug")) {
+        debuggableVariants = []
+    }
+
     /* Autolinking */
     autolinkLibrariesWithApp()
 }

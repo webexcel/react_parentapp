@@ -16,6 +16,7 @@ import { Homework } from '../types/homework.types';
 import { AppAlert } from '../../../design-system/molecules/AppAlert';
 import { ROUTES } from '../../../core/constants';
 import { useModuleAccessGuard, useMenuStudents } from '../../../core/menu';
+import { useSchoolConfig } from '../../../core/config/useSchoolConfig';
 
 type FilterType = 'all' | 'pending' | 'completed';
 
@@ -54,6 +55,8 @@ export const HomeworkScreen: React.FC = () => {
   } = useHomework();
 
   const [filter, setFilter] = useState<FilterType>('all');
+  // School Settings → Parent App → "mark homework complete" on/off.
+  const { homeworkCompleteEnabled } = useSchoolConfig();
   const [refreshing, setRefreshing] = useState(false);
   const [acknowledgingId, setAcknowledgingId] = useState<string | null>(null);
 
@@ -131,7 +134,7 @@ export const HomeworkScreen: React.FC = () => {
       homework={item}
       onPress={() => navigation.navigate(ROUTES.HOMEWORK_DETAIL, { homework: item })}
       onAcknowledge={
-        item.status !== 'completed' ? () => handleAcknowledge(item) : undefined
+        homeworkCompleteEnabled && item.status !== 'completed' ? () => handleAcknowledge(item) : undefined
       }
       isAcknowledging={acknowledgingId === item.id}
     />

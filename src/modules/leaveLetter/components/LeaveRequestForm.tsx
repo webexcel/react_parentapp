@@ -14,6 +14,7 @@ import {colors} from '../../../design-system/theme/colors';
 import {spacing, borderRadius} from '../../../design-system/theme/spacing';
 import {fontSize} from '../../../design-system/theme/typography';
 import {SESSION_OPTIONS, LeaveFormData} from '../types/leaveLetter.types';
+import { useSchoolConfig } from '../../../core/config/useSchoolConfig';
 
 interface LeaveRequestFormProps {
   onSubmit: (data: LeaveFormData) => void;
@@ -80,13 +81,32 @@ export const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
     }
   };
 
+  // School Settings → Parent App → leave letter limits (0 = no limit; "days
+  // back" 0 keeps the app's from-today rule). The server checks them too.
+  const { leaveDaysBack, leaveDaysAhead, leaveMaxDays } = useSchoolConfig();
+  const addDays = (d: Date, n: number) => {
+    const x = new Date(d);
+    x.setDate(x.getDate() + n);
+    return x;
+  };
+  const today = new Date();
+  const minStart = leaveDaysBack > 0 ? addDays(today, -leaveDaysBack) : today;
+  const maxAhead = leaveDaysAhead > 0 ? addDays(today, leaveDaysAhead) : undefined;
+  const maxByLength = leaveMaxDays > 0 ? addDays(startDate, leaveMaxDays - 1) : undefined;
+  const maxEnd =
+    maxAhead && maxByLength ? (maxAhead < maxByLength ? maxAhead : maxByLength) : maxAhead || maxByLength;
+
   const handleStartDateChange = (event: any, selectedDate?: Date) => {
     setShowStartPicker(Platform.OS === 'ios');
     if (selectedDate) {
       setStartDate(selectedDate);
-      // Auto-adjust end date if it's before start date
+      // Auto-adjust end date if it's before start date, or past the longest
+      // leave the school allows.
+      const longest = leaveMaxDays > 0 ? addDays(selectedDate, leaveMaxDays - 1) : null;
       if (endDate < selectedDate) {
         setEndDate(selectedDate);
+      } else if (longest && endDate > longest) {
+        setEndDate(longest);
       }
       setErrors(prev => ({...prev, endDate: ''}));
     }
@@ -203,7 +223,8 @@ export const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
           mode="date"
           display={Platform.OS === 'ios' ? 'spinner' : 'default'}
           onChange={handleStartDateChange}
-          minimumDate={new Date()}
+          minimumDate={minStart}
+          maximumDate={maxAhead}
         />
       )}
 
@@ -214,6 +235,7 @@ export const LeaveRequestForm: React.FC<LeaveRequestFormProps> = ({
           display={Platform.OS === 'ios' ? 'spinner' : 'default'}
           onChange={handleEndDateChange}
           minimumDate={startDate}
+          maximumDate={maxEnd}
         />
       )}
 

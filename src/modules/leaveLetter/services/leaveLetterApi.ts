@@ -28,6 +28,10 @@ export const leaveLetterApi = {
       API_ENDPOINTS.LEAVE_LETTER.INSERT,
       payload,
     );
+    // School Settings limits come back as status:false with the reason.
+    if ((response.data as any)?.status === false) {
+      throw new Error((response.data as any)?.message || 'Leave request was not saved.');
+    }
     return response.data;
   },
 
@@ -41,6 +45,10 @@ export const leaveLetterApi = {
       API_ENDPOINTS.LEAVE_LETTER.UPDATE,
       payload,
     );
+    // School Settings limits come back as status:false with the reason.
+    if ((response.data as any)?.status === false) {
+      throw new Error((response.data as any)?.message || 'Leave request was not saved.');
+    }
     return response.data;
   },
 

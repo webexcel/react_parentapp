@@ -2,6 +2,7 @@ import React from 'react';
 import {useBrand, ModuleName} from './BrandContext';
 import {getSocialItems, SocialLinkItem} from '../utils/socialLinks';
 import {useOptionalMenuAccess} from '../menu/MenuContext';
+import {useSchoolConfig} from '../config/useSchoolConfig';
 
 /**
  * useIsModuleEnabled - Check if a specific module is enabled
@@ -129,8 +130,11 @@ export const useEnabledModules = (): ModuleName[] => {
  */
 export const useSocialLinks = (): SocialLinkItem[] => {
   const {brand} = useBrand();
+  // School Settings → Parent App → social links; null = brand config.
+  const {socialLinks} = useSchoolConfig();
+  const social = socialLinks ?? brand.social;
 
-  return React.useMemo(() => getSocialItems(brand.social), [brand.social]);
+  return React.useMemo(() => getSocialItems(social), [social]);
 };
 
 /**

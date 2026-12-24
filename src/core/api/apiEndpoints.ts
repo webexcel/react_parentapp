@@ -116,6 +116,10 @@ export const API_ENDPOINTS = {
   },
 
   // Parent menus configured in SchoolTree
+  // School Settings → Parent App values (core/config/useSchoolConfig.ts)
+  PARENT_CONFIG: {
+    APP: '/parentConfig/app',
+  },
   PARENT_MENU: {
     GET_MENUS: '/parentMenu/getMenus',
   },

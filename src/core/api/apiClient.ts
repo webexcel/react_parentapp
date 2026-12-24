@@ -8,6 +8,10 @@ const apiClient: AxiosInstance = axios.create({
   timeout: API_TIMEOUT,
   headers: {
     'Content-Type': 'application/json',
+    // Tells the parent backend this build understands School Settings → Parent
+    // App, so the school's saved rules apply. Builds without it get the old
+    // behaviour.
+    'X-App-Settings': '1',
   },
 });
 
